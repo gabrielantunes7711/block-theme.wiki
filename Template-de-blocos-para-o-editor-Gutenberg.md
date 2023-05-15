@@ -1,6 +1,7 @@
 ## Estrutura dos blocos
 
 blocks\
+├── includes\
 ├── block_type\
 │   ├── block.json\
 │   ├── block_type_id.php\
