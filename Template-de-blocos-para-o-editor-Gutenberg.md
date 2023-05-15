@@ -55,4 +55,11 @@ A categoria **reusable** não deve ser indicada no parâmetro **category**, est�
 
 * **renderTemplate**: Nome do arquivo ao qual será renderizado tanto no front quanto no editor. ex.: content_01.php.
 
+## Modelo do arquivo PHP
+O arquivo php será construído conforme necessidade, porém alguns itens são importantes que estejam presentes em todos os blocos. Um deles é uma linha de código para nos fornecer um campo para adicionarmos uma classe adicional.\
+Este código será colocado dentro da classe da seção:
+```
+<?php echo ( !empty( $block_id['class'] ) ? $block_id['class'] : '' ); ?>
+```
+Dessa forma editar o css de um bloco específico se torna mais simples.
 
