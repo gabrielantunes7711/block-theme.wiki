@@ -1,5 +1,3 @@
-# Template de blocos para o editor Gutenberg
-
 ## Estrutura dos blocos
 
 blocks\
