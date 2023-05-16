@@ -66,7 +66,17 @@ Substituindo **$block_id** pelo nome que demos ao bloco no ACF teremos mais prat
 
 Quando se há a necessidade de chamar algum componente que é independente do bloco, como um card de post ou um formulário por exemplo será criado um campo numérico para o preenchimento do id do componente, ficando dessa forma:
 ```
-get_template_part("blocks/includes/forms/form_{$form}/form_{$form}"
+$form_id = $contact_01['form']['id']
+get_template_part("blocks/includes/forms/form_{$form_id}/form_{$form_id}"
+```
+Caso haja necessidade de passar valores para o componente deverá ser feito desta forma:
+
+```
+$form_id = $contact_01['form']['id']
+get_template_part("blocks/includes/forms/form_{$form_id}/form_{$form_id}", null, $args = [
+  'title' => $contact_01['form']['title'],
+  'subtitle' => $contact_01['form']['subtitle']
+]); 
 ```
 Dessa maneira ganha-se maior flexibilidade em mesclar seções com componentes independentes ou componentes que compartilhem as mesmas informações.
 
@@ -75,5 +85,37 @@ Dessa maneira ganha-se maior flexibilidade em mesclar seções com componentes i
 
 
 ## Criando o ACF para o bloco
-Ao criar um novo grupo de campos, o nome do ACF deve ser igual ao nome amigável que demos para o bloco, como por exemplo Contato 01. Após criar o grupo iremos escolher o tipo de campo **grupo**, onde o rótulo do campo será o mesmo nome do grupo e o rótulo será o mesmo nome do arquivo PHP, ficando dessa forma:
+
+### Criando o grupo de campos
+Ao criar um novo grupo de campos, o nome do ACF deve ser igual ao nome amigável que demos para o bloco, como por exemplo Contato 01. Após criar o grupo iremos escolher o tipo de campo **grupo**, onde o rótulo do campo será o mesmo nome do grupo e o nome do campo será o mesmo nome do arquivo PHP, ficando dessa forma:
+
+
 ![Criando acf do bloco](https://github.com/gabrielantunes7711/wiki/blob/main/block-theme/acf-register.jpg)
+\
+
+Após esta etapa cria-se os campos conforme necessidade, lembrando apenas de criar dentro do grupo principal do bloco um campo de texto com o rótulo **Classe Adicional** e o nome **class**. Este campo servirá para colocarmos uma classe adicional no bloco caso haja necessidade.
+
+### Registrando o ACF
+Com todos os campos necessários criados é hora de relacioná-lo ao bloco desejado. Em **location rules** em **configurações** do ACF iremos escolher a opção **bloco** em **Mostrar este grupo de campos se**, após selecionando a opção **igual a** e por fim escolhendo o bloco ao qual deseja-se relacionar estes campos, ficando desta forma:
+
+
+![Registro do bloco](https://github.com/gabrielantunes7711/wiki/blob/main/block-theme/acf-block-register.jpg)
+
+
+## Diretório blocks/includes
+Está pasta irá comportar todo e qualquer componente que receberá suas informações ou do bloco em que está inserido ou de forma automática a partir de uma lógica própria. Como exemplo de um componente que recebe as informações da própria seção podemos citar um formulário e um componente que possui sua própria lógica podemos citar um card que exibe informações de posts.
+
+### Estrutura da pasta
+includes\
+├── component_category\
+│   ├── component_category_id\
+│   │   ├── component_category_id.php\
+│   │   └── style.scss\
+
+
+### Criando um componente dependente
+Para que um componente dependente funcione em diferentes blocos é necessário que nesses blocos tenhamos dado suporte para os mesmos tipos de informações, em exemplo neste bloco podemos ter os campos de título, subtítulo e texto do botão.
+
+![formulário](https://github.com/gabrielantunes7711/wiki/blob/main/block-theme/form.jpg)
+
+Dessa forma em blocos que utilizem formulários é gerado estes respetivos campos para serem passados para o componente através dos args da função get_template_part() como exposto aqui
