@@ -62,11 +62,11 @@ Este código será colocado dentro da classe da seção:
 ```
 <?php echo ( !empty( $block_id['class'] ) ? $block_id['class'] : '' ); ?>
 ```
-Substituindo **$block_id** pelo nome que demos ao bloco no ACF teremos mais praticidade em editar o css de um bloco específico.\
+Substituindo **$block_id** pelo nome que demos ao bloco no ACF teremos mais praticidade em editar o css de um bloco específico.
 
 Quando se há a necessidade de chamar algum componente que é independente do bloco, como um card de post ou um formulário por exemplo será criado um campo numérico para o preenchimento do id do componente, ficando dessa forma:
 ```
 get_template_part("blocks/includes/forms/form_{$form}/form_{$form}"
 ```
-Dessa maneira ganha-se maior flexibilidade em mesclar seções com componentes independentes ou componentes que compartilhem as mesmas informações dinâmicas.
+Dessa maneira ganha-se maior flexibilidade em mesclar seções com componentes independentes ou componentes que compartilhem as mesmas informações.
 
