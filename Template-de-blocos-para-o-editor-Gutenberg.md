@@ -119,3 +119,4 @@ Para que um componente dependente funcione em diferentes blocos é necessário q
 ![formulário](https://github.com/gabrielantunes7711/wiki/blob/main/block-theme/form.jpg)
 
 Dessa forma em blocos que utilizem formulários é gerado estes respetivos campos para serem passados para o componente através dos args da função get_template_part() como exposto [aqui](https://github.com/gabrielantunes7711/block-theme/wiki/Template-de-blocos-para-o-editor-Gutenberg#modelo-do-arquivo-php).
+Confira na página de componentes as variáveis necessárias em cada um.
