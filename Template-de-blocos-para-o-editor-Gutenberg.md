@@ -70,3 +70,10 @@ get_template_part("blocks/includes/forms/form_{$form}/form_{$form}"
 ```
 Dessa maneira ganha-se maior flexibilidade em mesclar seções com componentes independentes ou componentes que compartilhem as mesmas informações.
 
+
+***
+
+
+## Criando o ACF para o bloco
+Ao criar um novo grupo de campos, o nome do ACF deve ser igual ao nome amigável que demos para o bloco, como por exemplo Contato 01. Após criar o grupo iremos escolher o tipo de campo **grupo**, onde o rótulo do campo será o mesmo nome do grupo e o rótulo será o mesmo nome do arquivo PHP, ficando dessa forma:
+![Criando acf do bloco](https://github.com/gabrielantunes7711/wiki/blob/main/block-theme/acf-register.jpg)
